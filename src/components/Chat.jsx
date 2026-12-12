@@ -335,6 +335,7 @@ const Chat = () => {
         </button>
       </form>
 
+      <p>For product help, email <a href="mailto:support@praetechnologies.online">support@praetechnologies.online</a>.</p>
       <form className="contact-panel" onSubmit={handleContactSubmit}>
         <div className="grid gap-2 sm:grid-cols-2">
           <input value={contact.name} onChange={(event) => setContact({ ...contact, name: event.target.value })} placeholder="Your name" />

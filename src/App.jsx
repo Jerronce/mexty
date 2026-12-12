@@ -128,7 +128,7 @@ const App = () => (
     </section>
 
     <footer className="site-footer">
-      Mexty is Jerry Adedurin's digital AI twin. For privacy, use the site contact form or Jerry's official social links.
+      Customer support: <a href="mailto:support@praetechnologies.online">support@praetechnologies.online</a>. Mexty is Jerry Adedurin's digital AI twin. For privacy, use the site contact form or Jerry's official social links.
     </footer>
   </main>
 );

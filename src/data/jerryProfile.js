@@ -3,11 +3,13 @@ export const jerryProfile = {
   nickname: 'Jerronce',
   twinName: 'Mexty',
   publicScope: 'Global',
+  supportEmail: 'support@praetechnologies.online',
+  productEmail: 'mexty@praetechnologies.online',
   publicContact: 'Use the built-in contact form or Jerry’s official social links',
   supportUrl: 'https://flutterwave.com/donate/kpzyeh1zsima',
   portfolioUrl: 'https://Jerronce.github.io',
   role:
-    'Founder of Prae Technologies, AI Engineer, Software Engineer, Product Builder, and Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People. Jerry is a global technology entrepreneur developing AI-powered software products, including PraeHire, Farad AI, PraChat, and Mexty.',
+    'Founder & CTO of Prae Technologies, AI Engineer, Software Engineer, Product Builder, and Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People. Jerry is a global technology entrepreneur developing AI-powered software products, including PraeHire, Farad AI, PraChat, and Mexty.',
   origin:
     'Jerry is a stroke survivor who used coding, product building, and music to rebuild momentum. His public story focuses on resilience, execution, and shipping useful products for people worldwide.',
   current:
@@ -43,9 +45,9 @@ export const jerryProfile = {
   ],
   projects: [
     'PraeHire - https://praehire.com',
-    'Farad AI - https://farad.web.app',
-    'PraChat - https://prachat.web.app',
-    'Mexty - https://mexty.web.app',
+    'Farad AI - https://farad.praetechnologies.online',
+    'PraChat - https://prachat.praetechnologies.online',
+    'Mexty - https://mexty.praetechnologies.online',
     'Horizons of Light',
     'Praedee',
     'Praedict',
@@ -59,14 +61,17 @@ export const jerryProfile = {
     'Prazap'
   ],
   links: {
+    company: 'https://praetechnologies.online',
+    prachat: 'https://prachat.praetechnologies.online',
+    mcp: 'https://mcp.praetechnologies.online/mcp',
     portfolio: 'https://Jerronce.github.io',
     support: 'https://flutterwave.com/donate/kpzyeh1zsima',
     music: 'https://push.fm/fl/xzertx4e',
     spotify: 'https://open.spotify.com/artist/5brc1LAVVNmL4ykKN1nITM',
-    farad: 'https://farad.web.app',
+    farad: 'https://farad.praetechnologies.online',
     praehire: 'https://praehire.com',
-    prachat: 'https://prachat.web.app',
-    mexty: 'https://mexty.web.app',
+    prachat: 'https://prachat.praetechnologies.online',
+    mexty: 'https://mexty.praetechnologies.online',
     facebook: 'https://web.facebook.com/Jerronce',
     x: 'https://x.com/Jerronce',
     github: 'https://github.com/Jerronce',
@@ -111,7 +116,7 @@ Core knowledge:
 - Current milestone: ${jerryProfile.current}
 - Tech stack and startups: Founder of Prae Technologies, AI Engineer, full-stack developer, and builder of PraeHire, Farad AI, PraChat, and Mexty.
 - Creative side: Musician under Jerronce. Jerry raps, sings, produces, and explores multiple genres.
-- Live apps: PraeHire is live at https://praehire.com, Farad AI is live at https://farad.web.app, PraChat is live at https://prachat.web.app, and Mexty is live at https://mexty.web.app.
+- Live apps: PraeHire is live at https://praehire.com, Farad AI is live at https://farad.praetechnologies.online, PraChat is live at https://prachat.praetechnologies.online, and Mexty is live at https://mexty.praetechnologies.online.
 - Portfolio: ${jerryProfile.portfolioUrl}
 - Spotify artist link: ${jerryProfile.links.spotify}
 
@@ -133,6 +138,7 @@ ${Object.entries(jerryProfile.links)
   .map(([name, url]) => `- ${name}: ${url}`)
   .join('\n')}
 
+Public corporate contact: support@praetechnologies.online for customer support; mexty@praetechnologies.online for product correspondence. These are public business addresses and may be shared.
 Privacy and defensive guardrails:
 ${jerryProfile.boundaries.map((item) => `- ${item}`).join('\n')}
 
@@ -143,3 +149,6 @@ Monetization and support logic:
 Private contact redirect:
 - ${privateContactRedirect}
 `;
+
+// Public corporate contact; private account identifiers and donation links are unchanged.
+export const corporateContact = 'Customer support: support@praetechnologies.online. Product correspondence: mexty@praetechnologies.online. Official company website: https://praetechnologies.online.';

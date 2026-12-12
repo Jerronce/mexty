@@ -18,7 +18,7 @@ export async function sendMessageToJerry({ name, email, message, priority = 'nor
   };
 
   const mailto = [
-    'mailto:jerronce101@gmail.com',
+    'mailto:support@praetechnologies.online',
     `?subject=${encodeURIComponent(payload.subject)}`,
     `&body=${encodeURIComponent(payload.text)}`
   ].join('');

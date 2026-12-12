@@ -5,6 +5,7 @@ const UNIFIED_AI_ENDPOINT =
   import.meta.env.VITE_UNIFIED_AI_ENDPOINT ||
   'https://vercel-ai-proxy-omega.vercel.app/api/ai/process';
 const fallbackIntents = [
+  {test: /(?:customer|product|technical|account|billing)\s+(?:help|support)|support\s+(?:email|address|contact)|(?:email|contact).*support|contact (?:prae|support)|corporate (?:email|contact)/i, response: 'For product and account help, email support@praetechnologies.online. Mexty correspondence: mexty@praetechnologies.online. Company: https://praetechnologies.online.'},
   {
     test: /(who is|who's|about jerry|about jeremiah|tell me about|what does jerry do|what does he do)/i,
     response: `**Who is Jerry?**\n\n${whoIsJerryAnswer}\n\nHe is not just one lane. He builds software, designs product experiences, makes music, and keeps pushing like someone who knows exactly what a second chance is worth.`
