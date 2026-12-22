@@ -1,3 +1,4 @@
+import ThemeChoice from './components/ThemeChoice';
 import { BrainCircuit, Briefcase, ExternalLink, Github, Heart, Instagram, Linkedin, Music, Send, Sparkles } from 'lucide-react';
 import Chat from './components/Chat';
 import jerryPhoto from './assets/jerry.jpg';
@@ -36,7 +37,7 @@ const App = () => (
             <p>Mexty</p>
             <h1>Jerry Adedurin AI Twin</h1>
           </div>
-          <div className="nav-actions">
+          <div className="nav-actions"><ThemeChoice/>
             <a className="support-link" href={jerryProfile.supportUrl} target="_blank" rel="noreferrer">
               <Heart size={18} />
               <span>Support Jerry</span>
@@ -47,12 +48,13 @@ const App = () => (
           </div>
         </nav>
 
-        <div className="hero-grid">
+        <div className="hero-grid prompt-first">
+          <Chat />
           <div className="hero-copy">
-            <p className="hero-badge">B.Sc. Computer Science, Magna Cum Laude. AI Engineer. Software Engineer. Founder of Prae Technologies.</p>
+            <p className="hero-badge">B.Sc. Computer Science, Magna Cum Laude. AI Engineer. Software Engineer. Founder of Prae Autonomous Systems.</p>
             <h2>Chat with Jerronce.</h2>
             <p className="hero-lede">
-              Mexty answers as Jerry's digital twin: who he is, Prae Technologies, live apps,
+              Mexty answers as Jerry's digital twin: who he is, Prae Autonomous Systems, live apps,
               AI products, UI/UX, music as Jerronce, Roblox worlds, resilience, and the global mission.
             </p>
             <div className="metric-grid">
@@ -61,7 +63,6 @@ const App = () => (
               ))}
             </div>
           </div>
-          <Chat />
         </div>
       </div>
     </section>
@@ -85,7 +86,7 @@ const App = () => (
     <article className="media-card">
       <p><strong>BusinessDay</strong> · <time dateTime="2026-10-23">23 October 2026</time></p>
       <h3 data-historical-title="true">Stroke survivor resumes Computer Science degree through UoPeople</h3>
-      <p>A profile of Jeremiah Adedurin’s education and work building Prae Technologies products.</p>
+      <p>A profile of Jeremiah Adedurin’s education and work building Prae Autonomous Systems products.</p>
       <a href="https://businessday.ng/news/article/stroke-survivor-resumes-computer-science-degree-through-uopeople/" target="_blank" rel="noopener noreferrer">Read the BusinessDay feature</a>
     </article>
     <article className="media-card">
@@ -95,7 +96,7 @@ const App = () => (
       <a href="https://www.uopeople.edu/student-experience/student-life/student-stories/jeremiah-a-uopeople-student-stories/" target="_blank" rel="noopener noreferrer">Read the university story</a>
     </article>
   </div>
-  <p className="media-context">Original headlines describe the time of publication. Jeremiah is now a B.Sc. Computer Science graduate, Magna Cum Laude (High Honors), of University of the People. These features do not imply publisher endorsement of Prae Technologies or its products.</p>
+  <p className="media-context">Original headlines describe the time of publication. Jeremiah is now a B.Sc. Computer Science graduate, Magna Cum Laude (High Honors), of University of the People. These features do not imply publisher endorsement of Prae Autonomous Systems or its products.</p>
 </section>
     </section>
 

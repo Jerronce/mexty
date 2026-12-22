@@ -1,7 +1,7 @@
 {
   "short_name": "Mexty",
   "name": "Mexty",
-  "description": "Mexty by Prae Technologies, an installable AI companion and support interface.",
+  "description": "Mexty by Prae Autonomous Systems, an installable AI companion and support interface.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
