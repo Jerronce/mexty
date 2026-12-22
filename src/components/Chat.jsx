@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Bot, Camera, ExternalLink, Heart, Mic, MicOff, Music, Send, Sparkles, UserRound, Video } from 'lucide-react';
+import SpatialMexty from './SpatialMexty';
+import MextyIdentity from './MextyIdentity';
+import { createConversationFence } from '../services/conversationFence.mjs';
 import { generateResponse } from '../services/gemini';
 import { buildMailtoLink, sendMessageToJerry } from '../services/contact';
 import { jerryProfile } from '../data/jerryProfile';
@@ -38,6 +41,11 @@ function pickMouthShape(word = '') {
   return mouthShapes[Math.floor(Math.random() * (mouthShapes.length - 1)) + 1];
 }
 
+const GREETING = Object.freeze({
+  role: 'assistant',
+  content: 'I’m Mexty. Ask about Jerry’s public work or Prae Autonomous Systems. Don’t include passwords, payment details, or private records.',
+});
+
 const Chat = () => {
   const [mode, setMode] = useState('chat');
   const [input, setInput] = useState('');
@@ -48,29 +56,29 @@ const Chat = () => {
   const [mouthShape, setMouthShape] = useState('rest');
   const [spokenPreview, setSpokenPreview] = useState('');
   const [speechFallback, setSpeechFallback] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      content:
-        "**Mexty here.** I am Jerry Adedurin's conversational digital twin, his public second self. Ask me anything natural: who Jerry is, what he has built, his music as Jerronce, Prae Technologies, Farad, PraeHire AI, design, AI, school, resilience, or how to support the mission."
-    }
-  ]);
+  const [messages, setMessages] = useState([GREETING]);
   const [contact, setContact] = useState({ name: '', email: '', message: '', priority: 'normal' });
   const [contactStatus, setContactStatus] = useState('');
+  const [spatialEpoch, setSpatialEpoch] = useState(0);
   const recognitionRef = useRef(null);
-  const messagesEndRef = useRef(null);
+  const transcriptRef = useRef(null);
+  const fenceRef = useRef(null);
+  const fence = fenceRef.current ?? (fenceRef.current = createConversationFence());
   const fallbackTimerRef = useRef(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    const transcript = transcriptRef.current;
+    if (transcript && messages.length > 1) transcript.scrollTop = transcript.scrollHeight;
   }, [messages, isThinking]);
 
   useEffect(() => {
     return () => {
+      fence.reset();
+      recognitionRef.current?.abort();
       window.speechSynthesis?.cancel();
       window.clearInterval(fallbackTimerRef.current);
     };
-  }, []);
+  }, [fence]);
 
   const quickContext = useMemo(
     () => [
@@ -83,26 +91,55 @@ const Chat = () => {
   );
 
   const askMexty = async (text = input) => {
-    const clean = text.trim();
-    if (!clean || isThinking) return;
+    const clean = text.trim().slice(0, 1200);
+    if (!clean) return;
+    const request = fence.start();
+    if (!request) return;
 
     const nextMessages = [...messages, { role: 'user', content: clean }];
     setMessages(nextMessages);
     setInput('');
     setIsThinking(true);
 
-    const response = await generateResponse(nextMessages);
-    setMessages((current) => [...current, { role: 'assistant', content: response }]);
-    setIsThinking(false);
+    try {
+      const response = await generateResponse(nextMessages, request.signal);
+      if (!request.current()) return;
+      setMessages((current) => [...current, { role: 'assistant', content: response }]);
+      if (mode === 'voice' || mode === 'video') speak(response);
+    } catch(error) {
+      if (request.current()) { setInput(clean);setMessages((current) => [...current, { role: 'assistant', content: error.message||'Mexty couldn’t respond. Please try again.' }]);if(error.code==='SIGN_IN_REQUIRED')window.dispatchEvent(new Event('mexty-open-account')); }
+    } finally {
+      if (request.finish()) setIsThinking(false);
+    }
+  };
 
-    if (mode === 'voice' || mode === 'video') speak(response);
+  const handleAccountChange = (uid) => {
+    if (!fence.switchIdentity(uid)) return;
+    setSpatialEpoch((epoch) => epoch + 1);
+    recognitionRef.current?.abort();
+    recognitionRef.current = null;
+    window.speechSynthesis?.cancel();
+    window.clearInterval(fallbackTimerRef.current);
+    setMessages([GREETING]);
+    setInput('');
+    setIsThinking(false);
+    setIsListening(false);
+    setIsSpeaking(false);
+    setSpokenPreview('');
+    setMouthShape('rest');
+    setAvatarState('idle');
+    setSpeechFallback('');
+    setContact({ name: '', email: '', message: '', priority: 'normal' });
+    setContactStatus('');
   };
 
   const handleModeChange = (nextMode) => {
     setMode(nextMode);
     setSpeechFallback('');
     if (nextMode === 'video') {
+      const generation = fence.generation();
       window.setTimeout(() => {
+        if (generation !== fence.generation()) return;
         speak("Mexty live room is on. I am Jerry's conversational digital twin. Ask me anything, and I will answer with Jerry energy.");
       }, 120);
     }
@@ -121,6 +158,7 @@ const Chat = () => {
     window.speechSynthesis.cancel();
     window.clearInterval(fallbackTimerRef.current);
 
+    const generation = fence.generation();
     const utterance = new SpeechSynthesisUtterance(cleanText);
     utterance.rate = 0.96;
     utterance.pitch = 0.94;
@@ -130,29 +168,33 @@ const Chat = () => {
     let fallbackIndex = 0;
 
     utterance.onstart = () => {
+      if (generation !== fence.generation()) return;
       setIsSpeaking(true);
       setAvatarState('speaking');
       setSpeechFallback('');
       setSpokenPreview(cleanText.slice(0, 160));
       fallbackTimerRef.current = window.setInterval(() => {
-        if (boundaryReceived) return;
+        if (generation !== fence.generation() || boundaryReceived) return;
         const word = words[fallbackIndex % Math.max(words.length, 1)] || '';
         setMouthShape(pickMouthShape(word));
         fallbackIndex += 1;
       }, 140);
     };
     utterance.onboundary = (event) => {
+      if (generation !== fence.generation()) return;
       boundaryReceived = true;
       const fragment = cleanText.slice(event.charIndex).split(/\s+/)[0] || '';
       setMouthShape(pickMouthShape(fragment));
     };
     utterance.onend = () => {
+      if (generation !== fence.generation()) return;
       window.clearInterval(fallbackTimerRef.current);
       setIsSpeaking(false);
       setAvatarState('idle');
       setMouthShape('rest');
     };
     utterance.onerror = () => {
+      if (generation !== fence.generation()) return;
       window.clearInterval(fallbackTimerRef.current);
       setIsSpeaking(false);
       setAvatarState('idle');
@@ -165,7 +207,7 @@ const Chat = () => {
   const toggleListening = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      setContactStatus('Voice recognition is not available in this browser yet.');
+      setSpeechFallback('Voice input is unavailable in this browser. You can still type a prompt.');
       return;
     }
 
@@ -177,44 +219,51 @@ const Chat = () => {
     }
 
     const recognition = new SpeechRecognition();
+    const generation = fence.generation();
     recognition.lang = 'en-US';
     recognition.interimResults = false;
     recognition.onresult = (event) => {
+      if (generation !== fence.generation()) return;
       const transcript = event.results[0][0].transcript;
       setInput(transcript);
       askMexty(transcript);
     };
     recognition.onend = () => {
+      if (generation !== fence.generation()) return;
       setIsListening(false);
       setAvatarState((current) => (current === 'listening' ? 'idle' : current));
     };
     recognition.onerror = () => {
+      if (generation !== fence.generation()) return;
       setIsListening(false);
       setAvatarState('idle');
     };
     recognitionRef.current = recognition;
     setIsListening(true);
     setAvatarState('listening');
-    recognition.start();
+    try { recognition.start(); } catch { setIsListening(false); setAvatarState('idle'); setSpeechFallback('Could not start the microphone. You can still type a prompt.'); }
   };
 
   const handleContactSubmit = async (event) => {
     event.preventDefault();
     if (!contact.message.trim()) return;
 
+    const generation = fence.generation();
     setContactStatus('Sending message to Jerry...');
     try {
       await sendMessageToJerry(contact);
+      if (generation !== fence.generation()) return;
       setContactStatus('Sent. Jerry will get the alert by email.');
       setContact({ name: '', email: '', message: '', priority: 'normal' });
     } catch (error) {
+      if (generation !== fence.generation()) return;
       buildMailtoLink(contact);
       setContactStatus(`Direct delivery is waiting for Firebase Functions. For privacy, use Jerry's official social links or try again after backend email is enabled. (${error.message})`);
     }
   };
 
   return (
-    <section className="twin-shell">
+    <section className="twin-shell" id="ask-mexty" aria-label="Ask Mexty">
       <header className="twin-header">
         <div className="avatar-orb">
           <img src={jerryPhoto} alt="Mexty avatar based on Jerry Adedurin" />
@@ -223,10 +272,21 @@ const Chat = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#f6c453]">Live Twin</p>
           <h3 className="text-2xl font-black text-white">Mexty</h3>
-          <p className="text-sm text-white/68">Conversational twin online</p>
+          <p className="text-sm text-white/68">Ask about Jerry and his public work</p>
         </div>
       </header>
 
+      <form className="chat-form primary-mexty-prompt" data-prae-guest-form onSubmit={(event) => { event.preventDefault(); askMexty(); }}>
+        <button className={isListening ? 'mic-button active' : 'mic-button'} type="button" onClick={toggleListening} aria-label={isListening ? 'Stop microphone' : 'Speak a prompt'}>
+          {isListening ? <MicOff size={18} /> : <Mic size={18} />}
+        </button>
+        <input id="mexty-prompt" aria-label="Ask Mexty" value={input} onChange={(event) => setInput(event.target.value)} maxLength={1200} placeholder="Ask Mexty about Jerry or Prae Autonomous Systems…" />
+        <button className="send-button" type="submit" disabled={!input.trim() || isThinking} aria-label="Send message"><Send size={18} /></button>
+      </form>
+      {speechFallback && mode === 'chat' && <p role="status">{speechFallback}</p>}
+      <p className="mexty-trial-note">Try three messages. Sign in or create a free account to keep chatting.</p>
+      <MextyIdentity onAccountChange={handleAccountChange} />
+      <SpatialMexty key={spatialEpoch} onAsk={askMexty} onSpeak={toggleListening} listening={isListening} latest={messages.at(-1)?.role === 'assistant' ? messages.at(-1).content : ''} busy={isThinking} canSpeak={Boolean(window.SpeechRecognition || window.webkitSpeechRecognition)} />
       <div className="mode-tabs" role="tablist" aria-label="Conversation mode">
         {modes.map(({ id, label, icon: Icon }) => (
           <button key={id} className={mode === id ? 'mode-tab active' : 'mode-tab'} onClick={() => handleModeChange(id)} type="button">
@@ -303,7 +363,7 @@ const Chat = () => {
         ))}
       </div>
 
-      <div className="messages-pane" aria-live="polite">
+      <div className="messages-pane" ref={transcriptRef} aria-live="polite" data-private>
         {messages.map((message, index) => (
           <article key={`${message.role}-${index}`} className={message.role === 'user' ? 'message user' : 'message assistant'}>
             <div className="message-icon">{message.role === 'user' ? <UserRound size={16} /> : <Bot size={16} />}</div>
@@ -316,24 +376,7 @@ const Chat = () => {
             <div className="message-body"><p>Mexty is thinking...</p></div>
           </article>
         )}
-        <div ref={messagesEndRef} />
       </div>
-
-      <form className="chat-form" onSubmit={(event) => { event.preventDefault(); askMexty(); }}>
-        {(mode === 'voice' || mode === 'video') && (
-          <button className={isListening ? 'mic-button active' : 'mic-button'} type="button" onClick={toggleListening} aria-label="Toggle microphone">
-            {isListening ? <MicOff size={18} /> : <Mic size={18} />}
-          </button>
-        )}
-        <input
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-          placeholder="Ask Mexty about Jerry..."
-        />
-        <button className="send-button" type="submit" disabled={!input.trim() || isThinking} aria-label="Send message">
-          <Send size={18} />
-        </button>
-      </form>
 
       <p>For product help, email <a href="mailto:support@praetechnologies.online">support@praetechnologies.online</a>.</p>
       <form className="contact-panel" onSubmit={handleContactSubmit}>

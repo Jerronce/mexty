@@ -1098,3 +1098,33 @@ canvas {
 .founder-media a:focus-visible, .founder-media summary:focus-visible { outline: 3px solid #3b82f6; outline-offset: 4px; }
 .founder-media .media-context { font-size: .875rem; }
 .founder-media summary { cursor: pointer; font-weight: 700; padding-block: .5rem; }
+
+.primary-mexty-prompt { margin-block: .85rem; }
+.mexty-spatial-mount, .mexty-ar-overlay { display: none; }
+.mexty-spatial-actions, .mexty-ar-controls { display: flex; flex-wrap: wrap; gap: .55rem; }
+.mexty-spatial-actions button, .mexty-ar-controls button { padding: .65rem 1rem; color: #08132a; background: #f6c453; border-radius: .65rem; font-weight: 700; }
+.mexty-ar-overlay[data-xr-active] { display: block; position: fixed; inset: auto 0 0; padding: 1rem; background: #101b35; color: white; }
+.mexty-ar-controls form { display: flex; flex: 1 1 100%; gap: .5rem; }
+.mexty-ar-controls input { flex: 1; min-width: 0; color: white; background: #233455; padding: .6rem; }
+.mexty-ar-controls p { flex-basis: 100%; max-height: 20vh; overflow: auto; }
+
+.mexty-identity { margin-block: .65rem; }
+.mexty-identity summary { cursor: pointer; padding: .55rem 0; }
+.mexty-identity button { margin: .3rem .4rem .3rem 0; background: #233455; color: white; border-radius: .6rem; padding: .65rem .85rem; }
+.mexty-identity button:focus-visible { outline: 2px solid #f6c453; outline-offset: 2px; }
+
+.mexty-appearance{display:flex;gap:8px;align-items:center;font-size:.85rem}.mexty-appearance select,.mexty-identity input{font:inherit;min-height:44px;border:1px solid #568e98;border-radius:10px;padding:9px;background:#12252f;color:#edfaff}.mexty-identity form{display:grid;gap:12px}.mexty-identity label{display:grid;gap:6px}html,body{min-width:0;overflow-x:clip;overscroll-behavior-y:auto}[data-theme=light]{color-scheme:light}[data-theme=light] body,[data-theme=light] .app-root{background:#edf5f4;color:#183738}[data-theme=light] .chat-shell,[data-theme=light] .chat-panel,[data-theme=light] .chat-card,[data-theme=light] .mexty-identity{background:#ffffffee;color:#183738;border-color:#87b6b2}[data-theme=light] input,[data-theme=light] textarea,[data-theme=light] select{background:#fff;color:#183738}[data-theme=light] button{color:#113c42}[data-theme=light] .hero-shade{background:linear-gradient(90deg,#e9f4f2f5,#eff9f2c9)}[data-theme=light] .hero-content{color:#153a3d}@media(max-width:360px){.top-nav,.nav-actions{flex-wrap:wrap}.chat-shell,.chat-card{min-width:0}button{max-width:100%;overflow-wrap:anywhere}}
+
+/* December 18 contrast */
+[data-theme=light] .app-hero :is(h1,h2,h3,p,span,strong,a,dt,dd,label),[data-theme=light] .metric-pill,[data-theme=light] .fact-pill,[data-theme=light] .quick-facts,[data-theme=light] .chat-message,[data-theme=light] .chat-bubble,[data-theme=light] .hero-badge{color:#14363b}
+[data-theme=light] .hero-badge,[data-theme=light] .metric-pill{background:#edf8f5;border-color:#6b979c}
+[data-theme=light] .message-list,[data-theme=light] .chat-messages,[data-theme=light] .chat-bubble{background:#f5fbfa;color:#14363b}
+[data-theme=dark] body,[data-theme=dark] .app-root{background:#0a1521;color:#eef7fa}
+[data-theme=dark] .profile-section,[data-theme=dark] .sync-section{background:#0a1521;color:#eef7fa}
+[data-theme=dark] .memory-card,[data-theme=dark] .media-card{background:#122632;color:#eef7fa}
+[data-theme=dark] .section-title,[data-theme=dark] .section-kicker,[data-theme=dark] .sync-copy{color:#eef7fa}
+[data-theme=light] .twin-shell,[data-theme=light] .chat-header,[data-theme=light] .chat-toolbar,[data-theme=light] .message-list,[data-theme=light] .message-bubble{background:#f5fbfa;color:#14363b;border-color:#8baaad}
+[data-theme=light] .text-white,[data-theme=light] [class*="text-white/"]{color:#14363b}
+[data-theme=light] .mexty-identity button{background:#d6efeb;color:#14363b}
+[data-theme=light] .chat-input,[data-theme=light] .chat-form input{background:#fff;color:#14363b}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

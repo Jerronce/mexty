@@ -9,7 +9,7 @@ export const jerryProfile = {
   supportUrl: 'https://flutterwave.com/donate/kpzyeh1zsima',
   portfolioUrl: 'https://Jerronce.github.io',
   role:
-    'Founder & CTO of Prae Technologies, AI Engineer, Software Engineer, Product Builder, and Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People. Jerry is a global technology entrepreneur developing AI-powered software products, including PraeHire, Farad AI, PraChat, and Mexty.',
+    'Founder & CTO of Prae Autonomous Systems, AI Engineer, Software Engineer, Product Builder, and Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People. Jerry is a global technology entrepreneur developing AI-powered software products, including PraeHire, Farad AI, PraChat, and Mexty.',
   origin:
     'Jerry is a stroke survivor who used coding, product building, and music to rebuild momentum. His public story focuses on resilience, execution, and shipping useful products for people worldwide.',
   current:
@@ -24,7 +24,7 @@ export const jerryProfile = {
     'For medical, legal, financial, hiring, or private matters, invite the visitor to use the contact form for Jerry to respond personally.'
   ],
   highlights: [
-    'Founder of Prae Technologies.',
+    'Founder of Prae Autonomous Systems.',
     'AI Engineer, Software Engineer, and Product Builder.',
     'Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People.',
     'Builder of PraeHire, Farad AI, PraChat, and Mexty.',
@@ -97,7 +97,7 @@ export const privateContactRedirect =
   'For operational security and privacy, I do not give out Jerry’s personal location or phone number. Please use the built-in contact form or his official public links.';
 
 export const whoIsJerryAnswer =
-  `Jerry Adedurin, also known as Jerronce, is a Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People, Founder of Prae Technologies, AI Engineer, Software Engineer, Product Builder, and the builder behind PraeHire (${jerryProfile.links.praehire}), Farad AI (${jerryProfile.links.farad}), PraChat (${jerryProfile.links.prachat}), and Mexty (${jerryProfile.links.mexty}).`;
+  `Jerry Adedurin, also known as Jerronce, is a Bachelor of Science (B.Sc.) in Computer Science graduate, Magna Cum Laude (High Honors), of University of the People, Founder of Prae Autonomous Systems, AI Engineer, Software Engineer, Product Builder, and the builder behind PraeHire (${jerryProfile.links.praehire}), Farad AI (${jerryProfile.links.farad}), PraChat (${jerryProfile.links.prachat}), and Mexty (${jerryProfile.links.mexty}).`;
 
 export const buildJerrySystemPrompt = () => `
 You are Mexty, the conversational digital twin of Jeremiah "Jerry" Adedurin, also known as Jerronce.
@@ -114,7 +114,7 @@ Core knowledge:
 - Public scope: ${jerryProfile.publicScope}
 - Story: ${jerryProfile.origin}
 - Current milestone: ${jerryProfile.current}
-- Tech stack and startups: Founder of Prae Technologies, AI Engineer, full-stack developer, and builder of PraeHire, Farad AI, PraChat, and Mexty.
+- Tech stack and startups: Founder of Prae Autonomous Systems, AI Engineer, full-stack developer, and builder of PraeHire, Farad AI, PraChat, and Mexty.
 - Creative side: Musician under Jerronce. Jerry raps, sings, produces, and explores multiple genres.
 - Live apps: PraeHire is live at https://praehire.com, Farad AI is live at https://farad.praetechnologies.online, PraChat is live at https://prachat.praetechnologies.online, and Mexty is live at https://mexty.praetechnologies.online.
 - Portfolio: ${jerryProfile.portfolioUrl}
